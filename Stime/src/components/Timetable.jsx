@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { Trash2, Edit2, Plus } from 'lucide-react';
+
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+export const Timetable = () => {
+  const [schedules, setSchedules] = useState(() => {
+    const saved = localStorage.getItem('schedules')
+    return saved ? JSON.parse(saved) : []
+  });
+  const [editingScheduleId, setEditingScheduleId] = useState(null);
+  const [showScheduleForm, setShowScheduleForm] = useState(false);
+  const [draggedSchedule, setDraggedSchedule] = useState(null);
+  const [formData, setFormData] = useState({ subject: '', day: 'Monday', startTime: '08:00', endTime: '09:00', room: '' });
+
+  const saveSchedule = async (e) => {
+    e.preventDefault();
+    let updatedSchedules;
+    
+    if (editingScheduleId) {
+      updatedSchedules = schedules.map(s => 
+        s.id === editingScheduleId ? { ...formData, id: editingScheduleId, updatedAt: new Date().toISOString() } : s
+      );
+    } else {
+      const newSchedule = { ...formData, id: Date.now(), userId: 'default-user', createdAt: new Date().toISOString() };
+      updatedSchedules = [...schedules, newSchedule];
+    }
+    
+    setSchedules(updatedSchedules);
+    localStorage.setItem('schedules', JSON.stringify(updatedSchedules));
+    clearForm();
+    setShowScheduleForm(false);
+  };
+
+  const clearForm = () => { setFormData({ subject: '', day: 'Monday', startTime: '08:00', endTime: '09:00', room: '' }); setEditingScheduleId(null); };
+  const handleEdit = (schedule) => { setFormData(schedule); setEditingScheduleId(schedule.id); setShowScheduleForm(true); };
+  const handleDelete = async (id) => { 
+    if (window.confirm('Delete this schedule?')) {
+      const updatedSchedules = schedules.filter(s => s.id !== id);
+      setSchedules(updatedSchedules);
+      localStorage.setItem('schedules', JSON.stringify(updatedSchedules));
+    }
+  };
+  const getSchedulesForDay = (day) => schedules.filter(s => s.day === day).sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+  const handleDragStart = (e, schedule) => { setDraggedSchedule(schedule); e.dataTransfer.effectAllowed = 'move'; };
+  const handleDragOver = (e) => e.preventDefault();
+  const handleDrop = async (e, day) => { 
+    e.preventDefault(); 
+    if (draggedSchedule) { 
+      const updatedSchedules = schedules.map(s => s.id === draggedSchedule.id ? { ...s, day } : s);
+      setSchedules(updatedSchedules);
+      localStorage.setItem('schedules', JSON.stringify(updatedSchedules));
+      setDraggedSchedule(null); 
+    } 
+  };
+
+  return (
+    <div>
+      <div className="page-header">
+        <h1 className="page-title">Timetable</h1>
+        <p className="page-subtitle">Your weekly schedule</p>
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
+        <button className="btn btn-primary" onClick={() => { clearForm(); setShowScheduleForm(true); }}>
+          <Plus size={14} /> Add Class
+        </button>
+      </div>
+
+      {showScheduleForm && (
+        <div className="form-container">
+          <form onSubmit={saveSchedule}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '20px' }}>{editingScheduleId ? 'Edit Class' : 'New Class'}</h2>
+            <div className="divider"></div>
+            
+            <div className="form-group">
+              <label className="form-label">Subject</label>
+              <input type="text" className="form-input" placeholder="Subject name" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} required />
+            </div>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div className="form-group">
+                <label className="form-label">Day</label>
+                <select className="form-select" value={formData.day} onChange={(e) => setFormData({ ...formData, day: e.target.value })}>
+                  {DAYS.map(d => <option key={d} value={d}>{d}</option>)}
+                </select>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Room</label>
+                <input type="text" className="form-input" placeholder="Room number" value={formData.room} onChange={(e) => setFormData({ ...formData, room: e.target.value })} />
+              </div>
+            </div>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div className="form-group">
+                <label className="form-label">Start Time</label>
+                <input type="time" className="form-input" value={formData.startTime} onChange={(e) => setFormData({ ...formData, startTime: e.target.value })} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">End Time</label>
+                <input type="time" className="form-input" value={formData.endTime} onChange={(e) => setFormData({ ...formData, endTime: e.target.value })} required />
+              </div>
+            </div>
+            
+            <div className="divider"></div>
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <button type="submit" className="btn btn-primary">{editingScheduleId ? 'Update' : 'Create'}</button>
+              <button type="button" className="btn btn-ghost" onClick={() => { setShowScheduleForm(false); clearForm(); }}>Cancel</button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      <div className="timetable-grid">
+        {DAYS.map(day => (
+          <div key={day} className="timetable-day" onDragOver={handleDragOver} onDrop={(e) => handleDrop(e, day)}>
+            <h3 className="timetable-day-header">{day.substring(0, 3)}</h3>
+            <div>
+              {getSchedulesForDay(day).length === 0 ? (
+                <p className="timetable-empty">—</p>
+              ) : (
+                getSchedulesForDay(day).map(schedule => (
+                  <div key={schedule.id} className="timetable-item" draggable onDragStart={(e) => handleDragStart(e, schedule)}>
+                    <p className="timetable-subject">{schedule.subject}</p>
+                    <p className="timetable-time">{schedule.startTime}–{schedule.endTime}</p>
+                    {schedule.room && <p className="timetable-room">{schedule.room}</p>}
+                    <div className="timetable-actions">
+                      <button onClick={() => handleEdit(schedule)} className="icon-btn"><Edit2 size={10} color="#666" /></button>
+                      <button onClick={() => handleDelete(schedule.id)} className="icon-btn"><Trash2 size={10} color="#666" /></button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
