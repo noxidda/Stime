@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, BookOpen, Trash2, Edit2, Plus, AlertCircle } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Trash2, Edit2, Plus, AlertCircle, X } from 'lucide-react';
 
 export const Exams = () => {
   const [exams, setExams] = useState(() => {
@@ -9,6 +9,7 @@ export const Exams = () => {
   const [editingExamId, setEditingExamId] = useState(null);
   const [showExamForm, setShowExamForm] = useState(false);
   const [examCountdowns, setExamCountdowns] = useState({});
+  const [confirmDialog, setConfirmDialog] = useState({ isOpen: false, examId: null });
   const [formData, setFormData] = useState({ subject: '', date: '', time: '09:00', duration: '2', room: '', notes: '' });
 
   useEffect(() => {
@@ -51,12 +52,20 @@ export const Exams = () => {
 
   const clearForm = () => { setFormData({ subject: '', date: '', time: '09:00', duration: '2', room: '', notes: '' }); setEditingExamId(null); };
   const handleEdit = (exam) => { setFormData(exam); setEditingExamId(exam.id); setShowExamForm(true); };
-  const handleDelete = async (id) => { 
-    if (window.confirm('Delete this exam?')) {
-      const updatedExams = exams.filter(e => e.id !== id);
-      setExams(updatedExams);
-      localStorage.setItem('exams', JSON.stringify(updatedExams));
-    }
+  
+  const handleDelete = async (id) => {
+    setConfirmDialog({ isOpen: true, examId: id });
+  };
+
+  const confirmDelete = async () => {
+    const updatedExams = exams.filter(e => e.id !== confirmDialog.examId);
+    setExams(updatedExams);
+    localStorage.setItem('exams', JSON.stringify(updatedExams));
+    setConfirmDialog({ isOpen: false, examId: null });
+  };
+
+  const cancelDelete = () => {
+    setConfirmDialog({ isOpen: false, examId: null });
   };
 
   const formatDate = (date) => {
@@ -103,7 +112,9 @@ export const Exams = () => {
       {showExamForm && (
         <div className="form-container">
           <form onSubmit={saveExam}>
-            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '20px' }}>{editingExamId ? 'Edit Exam' : 'New Exam'}</h2>
+            <h2 className="page-title" style={{ marginBottom: '20px' }}>
+              {editingExamId ? 'Edit Exam' : 'New Exam'}
+            </h2>
             <div className="divider"></div>
             
             <div className="form-group">
@@ -182,6 +193,69 @@ export const Exams = () => {
           })
         )}
       </div>
+
+      {/* Custom Confirmation Dialog */}
+      {confirmDialog.isOpen && (
+        <div className="overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="card" style={{ 
+            maxWidth: '400px', 
+            width: '100%', 
+            padding: '32px',
+            background: 'var(--bg-2)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            position: 'relative'
+          }}>
+            <button 
+              onClick={cancelDelete}
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--t-2)'
+              }}
+            >
+              <X size={20} />
+            </button>
+            
+            <h3 style={{ 
+              fontSize: '18px', 
+              fontWeight: 900, 
+              color: 'var(--t-0)',
+              marginBottom: '8px'
+            }}>
+              Delete Exam?
+            </h3>
+            
+            <p style={{ 
+              fontSize: '14px', 
+              color: 'var(--t-2)',
+              marginBottom: '24px',
+              lineHeight: '1.5'
+            }}>
+              This action cannot be undone. Are you sure you want to delete this exam?
+            </p>
+            
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <button 
+                onClick={cancelDelete}
+                className="btn btn-secondary"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={confirmDelete}
+                className="btn btn-danger"
+                style={{ background: 'var(--bg-4)', color: 'var(--t-0)' }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

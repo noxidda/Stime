@@ -87,7 +87,7 @@ export const Settings = ({ studentName, setStudentName }) => {
       <div className="settings-section">
         <h2 className="settings-title" style={{ marginBottom: '12px' }}>About STIME</h2>
         <p className="page-subtitle">Version 1.0.0</p>
-        <p className="page-subtitle" style={{ marginTop: '8px' }}>A student productivity app that works entirely offline.</p>
+        <p className="page-subtitle" style={{ marginTop: '8px' , fontStyle: 'italic'}}>Created by Aditya Pandit</p>
       </div>
     </div>
   )

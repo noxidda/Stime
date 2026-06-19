@@ -25,6 +25,12 @@ export const Attendance = () => {
   const [currentDate, setCurrentDate] = useState(new Date().toISOString().split('T')[0]);
   const [dayStatuses, setDayStatuses] = useState({});
   const [subjectInput, setSubjectInput] = useState('');
+  const [confirmDialog, setConfirmDialog] = useState({ 
+    isOpen: false, 
+    type: '', // 'subject' or 'record'
+    subjectName: null,
+    recordId: null 
+  });
 
   const classSubjects = useMemo(() => Array.from(new Set(schedules.map(s => s.subject))).filter(Boolean), [schedules]);
   const allSubjects = useMemo(() => Array.from(new Set([...classSubjects, ...userSubjects])).sort(), [classSubjects, userSubjects]);
@@ -59,11 +65,39 @@ export const Attendance = () => {
   };
 
   const handleRemoveCustomSubject = (sub) => {
-    if (window.confirm(`Remove "${sub}"?`)) {
-      const newSubjects = userSubjects.filter(s => s !== sub);
-      setUserSubjects(newSubjects);
-      saveToLocalStorage(newSubjects, 'stime-subjects');
-    }
+    setConfirmDialog({ 
+      isOpen: true, 
+      type: 'subject',
+      subjectName: sub,
+      recordId: null 
+    });
+  };
+
+  const confirmDeleteSubject = () => {
+    const newSubjects = userSubjects.filter(s => s !== confirmDialog.subjectName);
+    setUserSubjects(newSubjects);
+    saveToLocalStorage(newSubjects, 'stime-subjects');
+    setConfirmDialog({ isOpen: false, type: '', subjectName: null, recordId: null });
+  };
+
+  const handleDeleteRecord = (id) => {
+    setConfirmDialog({ 
+      isOpen: true, 
+      type: 'record',
+      subjectName: null,
+      recordId: id 
+    });
+  };
+
+  const confirmDeleteRecord = () => {
+    const updatedAttendance = attendance.filter(a => a.id !== confirmDialog.recordId);
+    setAttendance(updatedAttendance);
+    saveToLocalStorage(updatedAttendance, 'attendance');
+    setConfirmDialog({ isOpen: false, type: '', subjectName: null, recordId: null });
+  };
+
+  const cancelDelete = () => {
+    setConfirmDialog({ isOpen: false, type: '', subjectName: null, recordId: null });
   };
 
   const handleSaveDailyAttendance = async (e) => {
@@ -97,14 +131,6 @@ export const Attendance = () => {
       saveToLocalStorage(updatedAttendance, 'attendance');
       setShowDailyForm(false);
     } catch (error) { console.error('Failed to save:', error); }
-  };
-
-  const handleDeleteRecord = (id) => {
-    if (window.confirm('Delete this record?')) {
-      const updatedAttendance = attendance.filter(a => a.id !== id);
-      setAttendance(updatedAttendance);
-      saveToLocalStorage(updatedAttendance, 'attendance');
-    }
   };
 
   const getAttendanceBySubject = (subject) => attendance.filter(a => a.subject === subject);
@@ -160,7 +186,7 @@ export const Attendance = () => {
 
       {manageSubjects && (
         <div className="form-container" style={{ marginBottom: '24px' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '16px' }}>Manage Subjects</h2>
+          <h2 className="page-title" style={{ marginBottom: '16px' }}>Manage Subjects</h2>
           <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
             <input type="text" className="form-input" placeholder="New subject" value={subjectInput} onChange={(e) => setSubjectInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddCustomSubject()} />
             <button className="btn btn-primary" onClick={handleAddCustomSubject}>Add</button>
@@ -185,7 +211,7 @@ export const Attendance = () => {
 
       {needsSubjectSetup && (
         <div className="form-container" style={{ marginBottom: '24px' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '8px' }}>Select Subjects</h2>
+          <h2 className="page-title" style={{ marginBottom: '8px' }}>Select Subjects</h2>
           <p className="page-subtitle" style={{ marginBottom: '16px' }}>Choose which subjects to track</p>
           <div style={{ maxHeight: '256px', overflowY: 'auto' }}>
             {allSubjects.map(subject => (
@@ -206,7 +232,7 @@ export const Attendance = () => {
       {showDailyForm && subjectsToTrack.length > 0 && (
         <div className="form-container" style={{ marginBottom: '24px' }}>
           <form onSubmit={handleSaveDailyAttendance}>
-            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '20px' }}>Daily Entry</h2>
+            <h2 className="page-title" style={{ marginBottom: '20px' }}>Daily Entry</h2>
             <div className="divider"></div>
             <div className="form-group">
               <label className="form-label">Date</label>
@@ -237,7 +263,7 @@ export const Attendance = () => {
 
       {subjectsToTrack.length > 0 && !showDailyForm && !manageSubjects && !needsSubjectSetup && (
         <div>
-          <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '16px' }}>Summary</h2>
+          <h2 className="page-title" style={{ marginBottom: '16px' }}>Summary</h2>
           <div className="summary-grid">
             {subjectsToTrack.map(subject => {
               const records = getAttendanceBySubject(subject);
@@ -251,6 +277,72 @@ export const Attendance = () => {
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* Custom Confirmation Dialog */}
+      {confirmDialog.isOpen && (
+        <div className="overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="card" style={{ 
+            maxWidth: '400px', 
+            width: '100%', 
+            padding: '32px',
+            background: 'var(--bg-2)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            position: 'relative'
+          }}>
+            <button 
+              onClick={cancelDelete}
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--t-2)'
+              }}
+            >
+              <X size={20} />
+            </button>
+            
+            <h3 style={{ 
+              fontSize: '18px', 
+              fontWeight: 900, 
+              color: 'var(--t-0)',
+              marginBottom: '8px'
+            }}>
+              {confirmDialog.type === 'subject' ? 'Delete Subject?' : 'Delete Record?'}
+            </h3>
+            
+            <p style={{ 
+              fontSize: '14px', 
+              color: 'var(--t-2)',
+              marginBottom: '24px',
+              lineHeight: '1.5'
+            }}>
+              {confirmDialog.type === 'subject' 
+                ? `This action cannot be undone. Are you sure you want to delete "${confirmDialog.subjectName}"?`
+                : 'This action cannot be undone. Are you sure you want to delete this attendance record?'
+              }
+            </p>
+            
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <button 
+                onClick={cancelDelete}
+                className="btn btn-secondary"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={confirmDialog.type === 'subject' ? confirmDeleteSubject : confirmDeleteRecord}
+                className="btn btn-danger"
+                style={{ background: 'var(--bg-4)', color: 'var(--t-0)' }}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </div>
       )}
