@@ -16,7 +16,14 @@
         "width": 1920,
         "height": 1080,
         "resizable": true,
-        "fullscreen": false
+        "transparent": false,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "center": true,
+        "maximized": true,
+        "visible": true,
+        "minWidth": 800,
+        "minHeight": 600
       }
     ],
     "security": {

@@ -167,11 +167,8 @@ function Dashboard({ studentName, setActivePage }) {
       <div className="stats-grid">
         {stats.map((stat, i) => {
           const Icon = stat.icon
-          return (
+          return (  
             <div key={i} className="stat-card">
-              <div className="stat-icon">
-                <Icon size={16} />
-              </div>
               <p className="stat-value">{stat.value}</p>
               <p className="stat-label">{stat.label}</p>
             </div>
@@ -195,7 +192,6 @@ function Dashboard({ studentName, setActivePage }) {
                   </div>
                   <div>
                     <h3 className="feature-title">{feature.title}</h3>
-                    <p className="feature-description">{feature.description}</p>
                     <p className="feature-stats">{feature.stats}</p>
                   </div>
                 </div>

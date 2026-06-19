@@ -32,7 +32,7 @@ export const Settings = ({ studentName, setStudentName }) => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Settings</h1>
-        <p className="page-subtitle">Manage your preferences and data</p>
+        <hr></hr>
       </div>
 
       <div className="settings-section">
@@ -66,7 +66,7 @@ export const Settings = ({ studentName, setStudentName }) => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <p className="page-subtitle">This will permanently delete all your data including assignments, exams, timetable, and attendance records.</p>
           {!showClearConfirm ? (
-            <button className="btn btn-danger" onClick={() => setShowClearConfirm(true)}>
+            <button className="btn btn-danger" style={{ backgroundColor: '#dc2629' }} onClick={() => setShowClearConfirm(true)}>
               Clear All Data
             </button>
           ) : (

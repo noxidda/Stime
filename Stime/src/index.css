@@ -50,10 +50,10 @@
   --bg-4: #323232;
   --bg-5: #3d3d3d;
 
-  --t-0: #ffffff;
-  --t-1: #e8e8e8;
-  --t-2: #a0a0a0;
-  --t-3: #666666;
+  --t-0: rgba(255, 255, 255, 0.85);
+  --t-1: rgba(255, 255, 255, 0.75);
+  --t-2: rgba(255, 255, 255, 0.60);
+  --t-3: rgba(255, 255, 255, 0.40);
 
   --accent: #f0f0f0;
 }
@@ -81,8 +81,8 @@ body {
   color: var(--t-1);
   font-family: 'Inter', sans-serif;
   font-weight: 600;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
   min-height: 100vh;
 }
 
@@ -168,7 +168,7 @@ button, input, select, textarea {
 }
 
 .page-title {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 900;
   letter-spacing: -0.03em;
   color: var(--t-0);
@@ -176,7 +176,7 @@ button, input, select, textarea {
 }
 
 .page-subtitle {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--t-2);
   letter-spacing: 0.01em;
@@ -205,7 +205,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 14px 16px;
+  padding: 18px 20px;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
@@ -223,7 +223,7 @@ button, input, select, textarea {
 }
 
 .stat-value {
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: var(--t-0);
@@ -232,7 +232,7 @@ button, input, select, textarea {
 }
 
 .stat-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--t-2);
   margin-top: 5px;
@@ -254,7 +254,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 16px;
+  padding: 20px;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
@@ -278,8 +278,8 @@ button, input, select, textarea {
 }
 
 .feature-icon-wrapper {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   background: var(--bg-3);
   border: 1px solid rgba(255,255,255,0.05);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 6px 14px rgba(0,0,0,0.5);
@@ -294,7 +294,7 @@ button, input, select, textarea {
 }
 
 .feature-title {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 900;
   color: var(--t-0);
   letter-spacing: -0.01em;
@@ -302,14 +302,14 @@ button, input, select, textarea {
 }
 
 .feature-description {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--t-2);
   line-height: 1.4;
 }
 
 .feature-stats {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--t-1);
   margin-top: 7px;
@@ -340,7 +340,7 @@ button, input, select, textarea {
 }
 
 .sidebar-title {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 900;
   letter-spacing: -0.03em;
   color: var(--t-0);
@@ -360,8 +360,8 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 10px;
-  font-size: 11px;
+  padding: 11px 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
   background: none;
@@ -406,7 +406,7 @@ button, input, select, textarea {
 }
 
 .sidebar-footer-text {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--t-3);
@@ -427,7 +427,7 @@ button, input, select, textarea {
   border: none;
   cursor: pointer;
   display: none;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 900;
   color: var(--t-0);
   line-height: 1;
@@ -473,7 +473,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 18px;
+  padding: 20px;
   margin-bottom: 18px;
 }
 
@@ -483,7 +483,7 @@ button, input, select, textarea {
 
 .form-label {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   color: var(--t-2);
   margin-bottom: 5px;
@@ -495,11 +495,11 @@ button, input, select, textarea {
 .form-textarea,
 .form-select {
   width: 100%;
-  padding: 8px 10px;
+  padding: 10px 12px;
   background: var(--bg-3);
   color: var(--t-0);
   border: none;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   font-family: 'Inter', sans-serif;
   outline: none;
@@ -556,9 +556,9 @@ button, input, select, textarea {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px 14px;
-  font-size: 10px;
+  gap: 6px;
+  padding: 9px 16px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -623,7 +623,7 @@ button, input, select, textarea {
   border: none;
   cursor: pointer;
   color: var(--t-2);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -648,7 +648,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 14px 16px;
+  padding: 18px 20px;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
@@ -662,8 +662,8 @@ button, input, select, textarea {
 ────────────────────────────────────────────────────────── */
 .badge {
   display: inline-block;
-  padding: 2px 7px;
-  font-size: 9px;
+  padding: 3px 8px;
+  font-size: 10px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -708,7 +708,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 13px 14px;
+  padding: 16px 18px;
   margin-bottom: 2px;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
@@ -729,7 +729,7 @@ button, input, select, textarea {
 }
 
 .assignment-title {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
   color: var(--t-0);
   letter-spacing: -0.01em;
@@ -747,7 +747,7 @@ button, input, select, textarea {
 }
 
 .assignment-description {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--t-2);
   margin-bottom: 8px;
@@ -767,7 +767,7 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--t-2);
   letter-spacing: 0.02em;
@@ -821,13 +821,13 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 28px 28px 24px;
-  max-width: 340px;
+  padding: 32px 32px 28px;
+  max-width: 360px;
   width: 100%;
 }
 
 .name-prompt-title {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 900;
   letter-spacing: -0.03em;
   color: var(--t-0);
@@ -835,7 +835,7 @@ button, input, select, textarea {
 }
 
 .name-prompt-text {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--t-2);
   margin-bottom: 20px;
@@ -858,11 +858,11 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 10px;
+  padding: 12px;
 }
 
 .timetable-day-header {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   color: var(--t-2);
   margin-bottom: 10px;
@@ -873,7 +873,7 @@ button, input, select, textarea {
 }
 
 .timetable-empty {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--t-3);
   text-align: center;
@@ -884,7 +884,7 @@ button, input, select, textarea {
   background: var(--bg-3);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
-  padding: 8px 9px;
+  padding: 10px 12px;
   margin-bottom: 2px;
   cursor: grab;
   transition: transform 0.18s ease, background 0.18s ease;
@@ -896,7 +896,7 @@ button, input, select, textarea {
 }
 
 .timetable-subject {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   color: var(--t-0);
   letter-spacing: -0.01em;
@@ -906,14 +906,14 @@ button, input, select, textarea {
 }
 
 .timetable-time {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--t-2);
   margin-top: 3px;
 }
 
 .timetable-room {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--t-3);
   margin-top: 2px;
@@ -952,7 +952,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 14px;
+  padding: 16px;
   text-align: center;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
@@ -964,7 +964,7 @@ button, input, select, textarea {
 
 .summary-subject {
   font-weight: 900;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--t-2);
   margin-bottom: 9px;
@@ -975,7 +975,7 @@ button, input, select, textarea {
 }
 
 .summary-percentage {
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: var(--t-0);
@@ -987,7 +987,7 @@ button, input, select, textarea {
 }
 
 .summary-count {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--t-3);
   margin-top: 6px;
@@ -1002,7 +1002,7 @@ button, input, select, textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 9px 12px;
+  padding: 11px 14px;
   background: var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
@@ -1010,7 +1010,7 @@ button, input, select, textarea {
 }
 
 .attendance-subject {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   color: var(--t-0);
   letter-spacing: -0.01em;
@@ -1022,8 +1022,8 @@ button, input, select, textarea {
 }
 
 .attendance-btn {
-  padding: 4px 10px;
-  font-size: 9px;
+  padding: 5px 12px;
+  font-size: 10px;
   font-weight: 900;
   border: none;
   cursor: pointer;
@@ -1069,7 +1069,7 @@ button, input, select, textarea {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--bg-2);
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.45);
-  padding: 18px;
+  padding: 20px;
   margin-bottom: 2px;
 }
 
@@ -1087,7 +1087,7 @@ button, input, select, textarea {
 }
 
 .settings-title {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   color: var(--t-0);
   letter-spacing: -0.01em;
@@ -1098,14 +1098,14 @@ button, input, select, textarea {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--bg-3);
   border-left: 2px solid var(--t-2);
   margin-bottom: 12px;
 }
 
 .warning-text {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--t-2);
   line-height: 1.5;
@@ -1128,11 +1128,11 @@ button, input, select, textarea {
   }
 
   .stat-value {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .page-title {
-    font-size: 16px;
+    font-size: 19px;
   }
 
   .summary-grid {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2, Edit2, Plus, Clock, CheckCircle, Circle } from 'lucide-react';
+import { Trash2, Edit2, Plus, Clock, CheckCircle, Circle, X } from 'lucide-react';
 
 const PRIORITY_OPTIONS = [
   { value: 'high', label: 'High' },
@@ -22,6 +22,7 @@ export const Assignments = () => {
   const [showAssignmentForm, setShowAssignmentForm] = useState(false);
   const [priorityFilter, setPriorityFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [confirmDialog, setConfirmDialog] = useState({ isOpen: false, assignmentId: null });
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -67,11 +68,18 @@ export const Assignments = () => {
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm('Delete this assignment?')) {
-      const updatedAssignments = assignments.filter(a => a.id !== id);
-      setAssignments(updatedAssignments);
-      localStorage.setItem('assignments', JSON.stringify(updatedAssignments));
-    }
+    setConfirmDialog({ isOpen: true, assignmentId: id });
+  };
+
+  const confirmDelete = async () => {
+    const updatedAssignments = assignments.filter(a => a.id !== confirmDialog.assignmentId);
+    setAssignments(updatedAssignments);
+    localStorage.setItem('assignments', JSON.stringify(updatedAssignments));
+    setConfirmDialog({ isOpen: false, assignmentId: null });
+  };
+
+  const cancelDelete = () => {
+    setConfirmDialog({ isOpen: false, assignmentId: null });
   };
 
   const toggleComplete = async (assignment) => {
@@ -109,13 +117,13 @@ export const Assignments = () => {
     return { expired: false, days };
   };
 
-  const getPriorityClass = (priority) => {
-    const classes = {
-      high: 'badge-high',
-      medium: 'badge-medium',
-      low: 'badge-low',
+  const getPriorityColor = (priority) => {
+    const colors = {
+      high: '#ff6b6b',
+      medium: '#ffd93d',
+      low: '#6bcf7f',
     };
-    return classes[priority] || 'badge-low';
+    return colors[priority] || '#666';
   };
 
   const getStatusClass = (status) => {
@@ -131,7 +139,7 @@ export const Assignments = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Assignments</h1>
-        <p className="page-subtitle">Manage your tasks and deadlines</p>
+        <hr></hr>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
@@ -143,7 +151,9 @@ export const Assignments = () => {
       {showAssignmentForm && (
         <div className="form-container">
           <form onSubmit={saveAssignment}>
-            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '20px' }}>{editingAssignmentId ? 'Edit Assignment' : 'New Assignment'}</h2>
+            <h2 className="page-title" style={{ marginBottom: '20px' }}>
+              {editingAssignmentId ? 'Edit Assignment' : 'New Assignment'}
+            </h2>
             <div className="divider"></div>
             
             <div className="form-group">
@@ -211,48 +221,101 @@ export const Assignments = () => {
           filteredAssignments.map(assignment => {
             const timeRemaining = getTimeRemaining(assignment.dueDate);
             const isOverdue = new Date(assignment.dueDate) < new Date() && assignment.status !== 'completed';
+            const isCompleted = assignment.status === 'completed';
 
             return (
-              <div key={assignment.id} className="assignment-item">
-                <div style={{ display: 'flex', gap: '12px' }}>
-                  <button onClick={() => toggleComplete(assignment)} style={{ marginTop: '2px', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    {assignment.status === 'completed' ? 
-                      <CheckCircle size={18} color="#8A9A8B" /> : 
+              <div key={assignment.id} className="assignment-item" style={{ padding: '10px 14px', transition: 'none' }}>
+                <div style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '12px',
+                  width: '100%'
+                }}>
+                  {/* Circle icon */}
+                  <button 
+                    onClick={() => toggleComplete(assignment)} 
+                    style={{ 
+                      background: 'none', 
+                      border: 'none', 
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      padding: 0
+                    }}
+                  >
+                    {isCompleted ? 
+                      <CheckCircle size={18} color="#6bcf7f" /> : 
                       <Circle size={18} color="#666" />
                     }
                   </button>
-                  <div style={{ flex: 1 }}>
-                    <div className="assignment-header">
-                      <h3 className={`assignment-title ${assignment.status === 'completed' ? 'completed' : ''}`}>
-                        {assignment.title}
-                      </h3>
-                      <div className="assignment-badges">
-                        <span className={`badge ${getPriorityClass(assignment.priority)}`}>{assignment.priority}</span>
-                        <span className={`badge ${getStatusClass(assignment.status)}`}>{assignment.status.replace('_', ' ')}</span>
-                      </div>
-                    </div>
-                    {assignment.description && (
-                      <p className="assignment-description">{assignment.description}</p>
+
+                  {/* Assignment name */}
+                  <span style={{
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    color: isCompleted ? 'var(--t-3)' : 'var(--t-0)',
+                    textDecoration: isCompleted ? 'line-through' : 'none',
+                    flex: '0 1 auto',
+                    minWidth: '120px'
+                  }}>
+                    {assignment.title}
+                  </span>
+
+                  {/* Subject */}
+                  {assignment.subject && (
+                    <span style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--t-2)',
+                      background: 'var(--bg-3)',
+                      padding: '2px 8px',
+                      borderRadius: '4px',
+                      flexShrink: 0
+                    }}>
+                      {assignment.subject}
+                    </span>
+                  )}
+
+                  {/* Due date */}
+                  <span style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    color: isOverdue ? 'var(--t-1)' : 'var(--t-2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    flexShrink: 0
+                  }}>
+                    <Clock size={12} />
+                    {formatDate(assignment.dueDate)}
+                    {!timeRemaining.expired && !isOverdue && (
+                      <span style={{ color: 'var(--t-3)', fontSize: '10px' }}>
+                        ({timeRemaining.days}d)
+                      </span>
                     )}
-                    <div className="assignment-footer">
-                      <div className="assignment-date">
-                        <Clock size={12} />
-                        <span className={isOverdue ? 'overdue' : ''}>
-                          Due: {formatDate(assignment.dueDate)}
-                        </span>
-                        {!timeRemaining.expired && !isOverdue && (
-                          <span style={{ color: '#666', opacity: 0.6 }}>({timeRemaining.days}d left)</span>
-                        )}
-                      </div>
-                      <div className="assignment-actions">
-                        <button onClick={() => handleEdit(assignment)} className="icon-btn">
-                          <Edit2 size={14} color="#666" />
-                        </button>
-                        <button onClick={() => handleDelete(assignment.id)} className="icon-btn">
-                          <Trash2 size={14} color="#666" />
-                        </button>
-                      </div>
-                    </div>
+                    {isOverdue && (
+                      <span style={{ color: 'var(--t-1)', fontSize: '10px' }}>
+                        (Overdue)
+                      </span>
+                    )}
+                  </span>
+
+                  {/* Spacer */}
+                  <div style={{ flex: 1 }} />
+
+                  {/* Status badge */}
+                  <span className={`badge ${getStatusClass(assignment.status)}`} style={{ flexShrink: 0 }}>
+                    {assignment.status.replace('_', ' ')}
+                  </span>
+
+                  {/* Action buttons */}
+                  <div style={{ display: 'flex', gap: '2px', flexShrink: 0 }}>
+                    <button onClick={() => handleEdit(assignment)} className="icon-btn">
+                      <Edit2 size={14} color="#666" />
+                    </button>
+                    <button onClick={() => handleDelete(assignment.id)} className="icon-btn">
+                      <Trash2 size={14} color="#666" />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -260,6 +323,69 @@ export const Assignments = () => {
           })
         )}
       </div>
+
+      {/* Custom Confirmation Dialog */}
+      {confirmDialog.isOpen && (
+        <div className="overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="card" style={{ 
+            maxWidth: '400px', 
+            width: '100%', 
+            padding: '32px',
+            background: 'var(--bg-2)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            position: 'relative'
+          }}>
+            <button 
+              onClick={cancelDelete}
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--t-2)'
+              }}
+            >
+              <X size={20} />
+            </button>
+            
+            <h3 style={{ 
+              fontSize: '18px', 
+              fontWeight: 900, 
+              color: 'var(--t-0)',
+              marginBottom: '8px'
+            }}>
+              Delete Assignment?
+            </h3>
+            
+            <p style={{ 
+              fontSize: '14px', 
+              color: 'var(--t-2)',
+              marginBottom: '24px',
+              lineHeight: '1.5'
+            }}>
+              This action cannot be undone. Are you sure you want to delete this assignment?
+            </p>
+            
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <button 
+                onClick={cancelDelete}
+                className="btn btn-secondary"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={confirmDelete}
+                className="btn btn-danger"
+                style={{ background: 'var(--bg-4)', color: 'var(--t-0)' }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

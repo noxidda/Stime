@@ -75,7 +75,7 @@ export const Exams = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Exams</h1>
-        <p className="page-subtitle">Track and prepare</p>
+        <hr></hr>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>

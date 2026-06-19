@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2, Edit2, Plus } from 'lucide-react';
+import { Trash2, Edit2, Plus, X } from 'lucide-react';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -12,6 +12,7 @@ export const Timetable = () => {
   const [showScheduleForm, setShowScheduleForm] = useState(false);
   const [draggedSchedule, setDraggedSchedule] = useState(null);
   const [formData, setFormData] = useState({ subject: '', day: 'Monday', startTime: '08:00', endTime: '09:00', room: '' });
+  const [confirmDialog, setConfirmDialog] = useState({ isOpen: false, scheduleId: null });
 
   const saveSchedule = async (e) => {
     e.preventDefault();
@@ -34,13 +35,22 @@ export const Timetable = () => {
 
   const clearForm = () => { setFormData({ subject: '', day: 'Monday', startTime: '08:00', endTime: '09:00', room: '' }); setEditingScheduleId(null); };
   const handleEdit = (schedule) => { setFormData(schedule); setEditingScheduleId(schedule.id); setShowScheduleForm(true); };
-  const handleDelete = async (id) => { 
-    if (window.confirm('Delete this schedule?')) {
-      const updatedSchedules = schedules.filter(s => s.id !== id);
-      setSchedules(updatedSchedules);
-      localStorage.setItem('schedules', JSON.stringify(updatedSchedules));
-    }
+  
+  const handleDelete = async (id) => {
+    setConfirmDialog({ isOpen: true, scheduleId: id });
   };
+
+  const confirmDelete = async () => {
+    const updatedSchedules = schedules.filter(s => s.id !== confirmDialog.scheduleId);
+    setSchedules(updatedSchedules);
+    localStorage.setItem('schedules', JSON.stringify(updatedSchedules));
+    setConfirmDialog({ isOpen: false, scheduleId: null });
+  };
+
+  const cancelDelete = () => {
+    setConfirmDialog({ isOpen: false, scheduleId: null });
+  };
+
   const getSchedulesForDay = (day) => schedules.filter(s => s.day === day).sort((a, b) => a.startTime.localeCompare(b.startTime));
 
   const handleDragStart = (e, schedule) => { setDraggedSchedule(schedule); e.dataTransfer.effectAllowed = 'move'; };
@@ -59,7 +69,7 @@ export const Timetable = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Timetable</h1>
-        <p className="page-subtitle">Your weekly schedule</p>
+        <hr></hr>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
@@ -71,7 +81,9 @@ export const Timetable = () => {
       {showScheduleForm && (
         <div className="form-container">
           <form onSubmit={saveSchedule}>
-            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '20px' }}>{editingScheduleId ? 'Edit Class' : 'New Class'}</h2>
+            <h2 className="page-title" style={{ marginBottom: '20px' }}>
+              {editingScheduleId ? 'Edit Class' : 'New Class'}
+            </h2>
             <div className="divider"></div>
             
             <div className="form-group">
@@ -136,6 +148,69 @@ export const Timetable = () => {
           </div>
         ))}
       </div>
+
+      {/* Custom Confirmation Dialog */}
+      {confirmDialog.isOpen && (
+        <div className="overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="card" style={{ 
+            maxWidth: '400px', 
+            width: '100%', 
+            padding: '32px',
+            background: 'var(--bg-2)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            position: 'relative'
+          }}>
+            <button 
+              onClick={cancelDelete}
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--t-2)'
+              }}
+            >
+              <X size={20} />
+            </button>
+            
+            <h3 style={{ 
+              fontSize: '18px', 
+              fontWeight: 900, 
+              color: 'var(--t-0)',
+              marginBottom: '8px'
+            }}>
+              Delete Schedule?
+            </h3>
+            
+            <p style={{ 
+              fontSize: '14px', 
+              color: 'var(--t-2)',
+              marginBottom: '24px',
+              lineHeight: '1.5'
+            }}>
+              This action cannot be undone. Are you sure you want to delete this schedule?
+            </p>
+            
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <button 
+                onClick={cancelDelete}
+                className="btn btn-secondary"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={confirmDelete}
+                className="btn btn-danger"
+                style={{ background: 'var(--bg-4)', color: 'var(--t-0)' }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

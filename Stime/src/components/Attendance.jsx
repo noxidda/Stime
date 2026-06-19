@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Trash2, TrendingUp, BookOpen, Check, X, AlertCircle, Calendar } from 'lucide-react';
+import { Trash2, TrendingUp, BookOpen, Check, X, AlertCircle, Calendar, Plus } from 'lucide-react';
 
 export const Attendance = () => {
   const [attendance, setAttendance] = useState(() => {
@@ -123,12 +123,22 @@ export const Attendance = () => {
       <div>
         <div className="page-header">
           <h1 className="page-title">Attendance</h1>
-          <p className="page-subtitle">Track your class presence</p>
+          <hr></hr>
         </div>
         <div className="card" style={{ textAlign: 'center', padding: '48px' }}>
           <BookOpen size={32} color="#666" style={{ marginBottom: '12px' }} />
-          <p className="page-subtitle">No subjects configured</p>
-          <button className="btn btn-ghost" onClick={() => setManageSubjects(true)} style={{ marginTop: '16px' }}>Add Subjects</button>
+          <p className="page-subtitle" style={{ marginBottom: '16px' }}>No subjects configured</p>
+          <button 
+            className="btn btn-primary" 
+            onClick={() => setManageSubjects(true)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <Plus size={14} /> Add Subjects
+          </button>
         </div>
       </div>
     );
@@ -140,7 +150,6 @@ export const Attendance = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
           <div>
             <h1 className="page-title">Attendance</h1>
-            <p className="page-subtitle">Track your class presence</p>
           </div>
           <div style={{ display: 'flex', gap: '12px' }}>
             <button className="btn btn-ghost" onClick={() => setManageSubjects(!manageSubjects)}><BookOpen size={14} /> Subjects</button>
