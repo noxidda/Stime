@@ -14,14 +14,9 @@ export const Attendance = () => {
     const saved = localStorage.getItem('stime-subjects')
     return saved ? JSON.parse(saved) : []
   });
-  const [trackedSubjects, setTrackedSubjects] = useState(() => {
-    const saved = localStorage.getItem('stime-tracking-subjects')
-    return saved ? JSON.parse(saved) : []
-  });
   
   const [showDailyForm, setShowDailyForm] = useState(false);
   const [manageSubjects, setManageSubjects] = useState(false);
-  const [needsSubjectSetup, setNeedsSubjectSetup] = useState(false);
   const [currentDate, setCurrentDate] = useState(new Date().toISOString().split('T')[0]);
   const [dayStatuses, setDayStatuses] = useState({});
   const [subjectInput, setSubjectInput] = useState('');
@@ -34,11 +29,7 @@ export const Attendance = () => {
 
   const classSubjects = useMemo(() => Array.from(new Set(schedules.map(s => s.subject))).filter(Boolean), [schedules]);
   const allSubjects = useMemo(() => Array.from(new Set([...classSubjects, ...userSubjects])).sort(), [classSubjects, userSubjects]);
-  const subjectsToTrack = useMemo(() => trackedSubjects.length > 0 ? trackedSubjects : allSubjects, [trackedSubjects, allSubjects]);
-
-  useEffect(() => {
-    if (showDailyForm && allSubjects.length > 0 && trackedSubjects.length === 0) setNeedsSubjectSetup(true);
-  }, [showDailyForm, allSubjects.length, trackedSubjects.length]);
+  const subjectsToTrack = allSubjects;
 
   useEffect(() => {
     const dateRecords = attendance.filter(a => a.date === currentDate);
@@ -104,7 +95,6 @@ export const Attendance = () => {
     e.preventDefault();
     try {
       let updatedAttendance = [...attendance];
-      const dateRecords = attendance.filter(a => a.date === currentDate);
       
       for (const subject of subjectsToTrack) {
         const status = dayStatuses[subject] || 'none';
@@ -144,15 +134,14 @@ export const Attendance = () => {
     return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
-  if (allSubjects.length === 0 && !manageSubjects && !needsSubjectSetup && !showDailyForm) {
+  if (allSubjects.length === 0 && !manageSubjects && !showDailyForm) {
     return (
       <div>
         <div className="page-header">
           <h1 className="page-title">Attendance</h1>
-          <hr></hr>
         </div>
         <div className="card" style={{ textAlign: 'center', padding: '48px' }}>
-          <BookOpen size={32} color="#666" style={{ marginBottom: '12px' }} />
+          <BookOpen size={32} color="rgba(255, 255, 255, 0.75)" style={{ marginBottom: '12px' }} />
           <p className="page-subtitle" style={{ marginBottom: '16px' }}>No subjects configured</p>
           <button 
             className="btn btn-primary" 
@@ -204,28 +193,7 @@ export const Attendance = () => {
               </div>
             </div>
           )}
-          <div className="divider"></div>
-          <button className="btn btn-ghost" onClick={() => setManageSubjects(false)} style={{ width: '100%' }}>Close</button>
-        </div>
-      )}
-
-      {needsSubjectSetup && (
-        <div className="form-container" style={{ marginBottom: '24px' }}>
-          <h2 className="page-title" style={{ marginBottom: '8px' }}>Select Subjects</h2>
-          <p className="page-subtitle" style={{ marginBottom: '16px' }}>Choose which subjects to track</p>
-          <div style={{ maxHeight: '256px', overflowY: 'auto' }}>
-            {allSubjects.map(subject => (
-              <label key={subject} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={trackedSubjects.includes(subject)} onChange={(e) => e.target.checked ? setTrackedSubjects([...trackedSubjects, subject]) : setTrackedSubjects(trackedSubjects.filter(s => s !== subject))} />
-                <span>{subject}</span>
-              </label>
-            ))}
-          </div>
-          <div className="divider"></div>
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <button className="btn btn-primary" onClick={() => setNeedsSubjectSetup(false)} disabled={trackedSubjects.length === 0}>Start Tracking</button>
-            <button className="btn btn-ghost" onClick={() => { setTrackedSubjects(allSubjects); setNeedsSubjectSetup(false); }}>Track All</button>
-          </div>
+          <button className="btn btn-ghost" onClick={() => setManageSubjects(false)} style={{ width: '100%', marginTop: '16px' }}>Close</button>
         </div>
       )}
 
@@ -233,7 +201,6 @@ export const Attendance = () => {
         <div className="form-container" style={{ marginBottom: '24px' }}>
           <form onSubmit={handleSaveDailyAttendance}>
             <h2 className="page-title" style={{ marginBottom: '20px' }}>Daily Entry</h2>
-            <div className="divider"></div>
             <div className="form-group">
               <label className="form-label">Date</label>
               <input type="date" className="form-input" value={currentDate} onChange={(e) => setCurrentDate(e.target.value)} required style={{ maxWidth: '200px' }} />
@@ -252,8 +219,7 @@ export const Attendance = () => {
                 );
               })}
             </div>
-            <div className="divider"></div>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
               <button type="submit" className="btn btn-primary">Save</button>
               <button type="button" className="btn btn-ghost" onClick={() => setShowDailyForm(false)}>Cancel</button>
             </div>
@@ -261,7 +227,7 @@ export const Attendance = () => {
         </div>
       )}
 
-      {subjectsToTrack.length > 0 && !showDailyForm && !manageSubjects && !needsSubjectSetup && (
+      {subjectsToTrack.length > 0 && !showDailyForm && !manageSubjects && (
         <div>
           <h2 className="page-title" style={{ marginBottom: '16px' }}>Summary</h2>
           <div className="summary-grid">
@@ -289,7 +255,6 @@ export const Attendance = () => {
             width: '100%', 
             padding: '32px',
             background: 'var(--bg-2)',
-            border: '1px solid rgba(255,255,255,0.1)',
             position: 'relative'
           }}>
             <button 

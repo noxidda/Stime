@@ -11,11 +11,11 @@ export const Button = ({
   const baseStyles = 'font-medium transition-all duration-150 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed select-none inline-flex items-center justify-center gap-2 rounded-sharp';
   
   const variants = {
-    primary: 'bg-accent-sage text-white hover:bg-accent-sage/90 shadow-[2px_2px_0px_0px_#C0C0C0]',
-    secondary: 'bg-surface-white text-text-dark border border-border-light hover:bg-surface-light',
-    outline: 'bg-transparent text-text-dark border border-border-light hover:bg-surface-light',
-    ghost: 'text-text-muted hover:text-text-dark hover:bg-surface-light',
-    danger: 'bg-accent-clay text-white hover:bg-accent-clay/90 shadow-[2px_2px_0px_0px_#C0C0C0]',
+    primary: 'bg-white text-black hover:bg-white/90',
+    secondary: 'bg-[#242424] text-white hover:bg-[#323232]',
+    outline: 'bg-transparent text-white hover:bg-[#242424]',
+    ghost: 'text-white/80 hover:text-white hover:bg-[#242424]',
+    danger: 'bg-red-600 text-white hover:bg-red-700',
   };
 
   const sizes = {
@@ -39,7 +39,7 @@ export const Card = ({ children, className, ...props }) => {
   return (
     <div 
       className={cn(
-        'bg-surface-light border border-border-light rounded-sharp shadow-[4px_4px_0px_0px_#C0C0C0] transition-all duration-200',
+        'bg-[#181818] rounded-sharp transition-all duration-200',
         className
       )}
       {...props}
@@ -51,11 +51,11 @@ export const Card = ({ children, className, ...props }) => {
 
 export const Badge = ({ children, variant = 'default', className, ...props }) => {
   const variants = {
-    default: 'bg-surface-white text-text-muted border border-border-light',
-    primary: 'bg-accent-sage/10 text-accent-sage',
-    success: 'bg-emerald-50 text-emerald-700',
-    warning: 'bg-amber-50 text-amber-700',
-    danger: 'bg-red-50 text-red-600',
+    default: 'bg-[#242424] text-white/90',
+    primary: 'bg-white/10 text-white',
+    success: 'bg-emerald-950 text-emerald-300',
+    warning: 'bg-amber-950 text-amber-300',
+    danger: 'bg-red-950 text-red-300',
   };
 
   return (
@@ -76,7 +76,7 @@ export const Input = ({ className, ...props }) => {
   return (
     <input
       className={cn(
-        'w-full px-4 py-2.5 bg-surface-white text-text-dark placeholder-text-muted/40 border border-border-light rounded-sharp transition-all focus:outline-none focus:border-accent-sage',
+        'w-full px-4 py-2.5 bg-[#242424] text-white placeholder-white/40 rounded-sharp transition-all focus:outline-none focus:bg-[#323232]',
         className
       )}
       {...props}
@@ -88,7 +88,7 @@ export const TextArea = ({ className, ...props }) => {
   return (
     <textarea
       className={cn(
-        'w-full px-4 py-2.5 bg-surface-white text-text-dark placeholder-text-muted/40 border border-border-light rounded-sharp transition-all focus:outline-none focus:border-accent-sage resize-none',
+        'w-full px-4 py-2.5 bg-[#242424] text-white placeholder-white/40 rounded-sharp transition-all focus:outline-none focus:bg-[#323232] resize-none',
         className
       )}
       {...props}
@@ -100,13 +100,13 @@ export const Select = ({ options, className, ...props }) => {
   return (
     <select
       className={cn(
-        'w-full px-4 py-2.5 bg-surface-white text-text-dark border border-border-light rounded-sharp transition-all focus:outline-none focus:border-accent-sage cursor-pointer',
+        'w-full px-4 py-2.5 bg-[#242424] text-white rounded-sharp transition-all focus:outline-none focus:bg-[#323232] cursor-pointer',
         className
       )}
       {...props}
     >
       {options?.map((opt) => (
-        <option key={opt.value} value={opt.value} className="bg-surface-white text-text-dark">
+        <option key={opt.value} value={opt.value} className="bg-[#181818] text-white">
           {opt.label}
         </option>
       ))}
@@ -115,9 +115,9 @@ export const Select = ({ options, className, ...props }) => {
 };
 
 export const Divider = ({ className }) => (
-  <div className={cn('h-px bg-border-light my-5', className)} />
+  <div className={cn('h-px bg-white/5 my-5', className)} />
 );
 
 export const Spinner = ({ className }) => (
-  <div className={cn('w-6 h-6 border-2 border-border-light border-t-accent-sage rounded-full animate-spin', className)} />
+  <div className={cn('w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin', className)} />
 );

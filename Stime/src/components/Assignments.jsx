@@ -139,7 +139,6 @@ export const Assignments = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Assignments</h1>
-        <hr></hr>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
@@ -154,7 +153,6 @@ export const Assignments = () => {
             <h2 className="page-title" style={{ marginBottom: '20px' }}>
               {editingAssignmentId ? 'Edit Assignment' : 'New Assignment'}
             </h2>
-            <div className="divider"></div>
             
             <div className="form-group">
               <label className="form-label">Title</label>
@@ -192,8 +190,7 @@ export const Assignments = () => {
               <textarea className="form-textarea" placeholder="Add details..." value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} rows={3} />
             </div>
             
-            <div className="divider"></div>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
               <button type="submit" className="btn btn-primary">{editingAssignmentId ? 'Update' : 'Create'}</button>
               <button type="button" className="btn btn-ghost" onClick={() => { setShowAssignmentForm(false); clearForm(); }}>Cancel</button>
             </div>
@@ -245,7 +242,7 @@ export const Assignments = () => {
                   >
                     {isCompleted ? 
                       <CheckCircle size={18} color="#6bcf7f" /> : 
-                      <Circle size={18} color="#666" />
+                      <Circle size={18} color="rgba(255, 255, 255, 0.75)" />
                     }
                   </button>
 
@@ -311,10 +308,10 @@ export const Assignments = () => {
                   {/* Action buttons */}
                   <div style={{ display: 'flex', gap: '2px', flexShrink: 0 }}>
                     <button onClick={() => handleEdit(assignment)} className="icon-btn">
-                      <Edit2 size={14} color="#666" />
+                      <Edit2 size={14} color="rgba(255, 255, 255, 0.75)" />
                     </button>
                     <button onClick={() => handleDelete(assignment.id)} className="icon-btn">
-                      <Trash2 size={14} color="#666" />
+                      <Trash2 size={14} color="rgba(255, 255, 255, 0.75)" />
                     </button>
                   </div>
                 </div>
@@ -332,7 +329,6 @@ export const Assignments = () => {
             width: '100%', 
             padding: '32px',
             background: 'var(--bg-2)',
-            border: '1px solid rgba(255,255,255,0.1)',
             position: 'relative'
           }}>
             <button 

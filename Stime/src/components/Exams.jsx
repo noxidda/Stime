@@ -84,7 +84,6 @@ export const Exams = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Exams</h1>
-        <hr></hr>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
@@ -94,16 +93,16 @@ export const Exams = () => {
       </div>
 
       {nextUpcomingExam && examCountdowns[nextUpcomingExam.id] && !examCountdowns[nextUpcomingExam.id].expired && (
-        <div className="form-container" style={{ marginBottom: '24px', backgroundColor: 'rgba(138, 154, 139, 0.1)' }}>
+        <div className="form-container" style={{ marginBottom: '24px', backgroundColor: 'var(--bg-2)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
             <div>
-              <span style={{ fontSize: '10px', fontWeight: 500, letterSpacing: '0.5px', color: '#8A9A8B', textTransform: 'uppercase' }}>Next Exam</span>
-              <h3 style={{ fontSize: '20px', fontWeight: 700, marginTop: '4px' }}>{nextUpcomingExam.subject}</h3>
-              <p style={{ fontSize: '14px', color: '#666', marginTop: '4px' }}>{formatDate(nextUpcomingExam.date)} at {nextUpcomingExam.time || '09:00'}</p>
+              <span style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.5px', color: 'var(--t-1)', textTransform: 'uppercase' }}>Next Exam</span>
+              <h3 style={{ fontSize: '20px', fontWeight: 700, marginTop: '4px', color: 'var(--t-0)' }}>{nextUpcomingExam.subject}</h3>
+              <p style={{ fontSize: '14px', color: 'var(--t-2)', marginTop: '4px' }}>{formatDate(nextUpcomingExam.date)} at {nextUpcomingExam.time || '09:00'}</p>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <p style={{ fontSize: '32px', fontWeight: 700, color: '#8A9A8B' }}>{examCountdowns[nextUpcomingExam.id].days}</p>
-              <p style={{ fontSize: '12px', color: '#666' }}>days remaining</p>
+              <p style={{ fontSize: '32px', fontWeight: 700, color: 'var(--t-0)' }}>{examCountdowns[nextUpcomingExam.id].days}</p>
+              <p style={{ fontSize: '12px', color: 'var(--t-2)' }}>days remaining</p>
             </div>
           </div>
         </div>
@@ -115,7 +114,6 @@ export const Exams = () => {
             <h2 className="page-title" style={{ marginBottom: '20px' }}>
               {editingExamId ? 'Edit Exam' : 'New Exam'}
             </h2>
-            <div className="divider"></div>
             
             <div className="form-group">
               <label className="form-label">Subject</label>
@@ -147,8 +145,7 @@ export const Exams = () => {
               <textarea className="form-textarea" placeholder="Preparation notes..." value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} rows={3} />
             </div>
             
-            <div className="divider"></div>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
               <button type="submit" className="btn btn-primary">{editingExamId ? 'Update' : 'Create'}</button>
               <button type="button" className="btn btn-ghost" onClick={() => { setShowExamForm(false); clearForm(); }}>Cancel</button>
             </div>
@@ -159,7 +156,7 @@ export const Exams = () => {
       <div>
         {examsByDate.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '48px' }}>
-            <BookOpen size={32} color="#666" style={{ marginBottom: '12px' }} />
+            <BookOpen size={32} color="rgba(255, 255, 255, 0.75)" style={{ marginBottom: '12px' }} />
             <p className="page-subtitle">No exams yet</p>
           </div>
         ) : (
@@ -170,22 +167,22 @@ export const Exams = () => {
               <div key={exam.id} className="card" style={{ marginBottom: '12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
                   <div style={{ flex: 1 }}>
-                    <h3 style={{ fontWeight: 600, marginBottom: '8px' }}>{exam.subject}</h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: '#666' }}>
+                    <h3 style={{ fontWeight: 600, marginBottom: '8px', color: 'var(--t-0)' }}>{exam.subject}</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: 'var(--t-2)' }}>
                       <p style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Calendar size={12} /> {formatDate(exam.date)} at {exam.time || '09:00'}</p>
                       <p style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Clock size={12} /> Duration: {exam.duration}h</p>
                       {exam.room && <p>Room: {exam.room}</p>}
                     </div>
-                    {exam.notes && <p style={{ marginTop: '8px', fontSize: '14px', color: '#666', padding: '8px', backgroundColor: '#F5F5F0', borderRadius: '2px' }}>{exam.notes}</p>}
+                    {exam.notes && <p style={{ marginTop: '8px', fontSize: '14px', color: 'var(--t-1)', padding: '8px', backgroundColor: 'var(--bg-3)', borderRadius: '2px' }}>{exam.notes}</p>}
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
-                    <button onClick={() => handleEdit(exam)} className="icon-btn"><Edit2 size={14} color="#666" /></button>
-                    <button onClick={() => handleDelete(exam.id)} className="icon-btn"><Trash2 size={14} color="#666" /></button>
+                    <button onClick={() => handleEdit(exam)} className="icon-btn"><Edit2 size={14} color="rgba(255, 255, 255, 0.75)" /></button>
+                    <button onClick={() => handleDelete(exam.id)} className="icon-btn"><Trash2 size={14} color="rgba(255, 255, 255, 0.75)" /></button>
                   </div>
                 </div>
                 {isUpcoming && countdown && !countdown.expired && (
-                  <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #E0E0E0' }}>
-                    <p style={{ fontSize: '12px', color: '#8A9A8B' }}>{countdown.days}d remaining</p>
+                  <div style={{ marginTop: '12px', paddingTop: '12px' }}>
+                    <p style={{ fontSize: '12px', color: 'var(--t-1)' }}>{countdown.days}d remaining</p>
                   </div>
                 )}
               </div>
@@ -202,7 +199,6 @@ export const Exams = () => {
             width: '100%', 
             padding: '32px',
             background: 'var(--bg-2)',
-            border: '1px solid rgba(255,255,255,0.1)',
             position: 'relative'
           }}>
             <button 

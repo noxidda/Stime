@@ -32,7 +32,6 @@ export const Settings = ({ studentName, setStudentName }) => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Settings</h1>
-        <hr></hr>
       </div>
 
       <div className="settings-section">

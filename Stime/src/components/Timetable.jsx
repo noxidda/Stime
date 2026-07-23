@@ -69,7 +69,6 @@ export const Timetable = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Timetable</h1>
-        <hr></hr>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
@@ -84,7 +83,6 @@ export const Timetable = () => {
             <h2 className="page-title" style={{ marginBottom: '20px' }}>
               {editingScheduleId ? 'Edit Class' : 'New Class'}
             </h2>
-            <div className="divider"></div>
             
             <div className="form-group">
               <label className="form-label">Subject</label>
@@ -115,8 +113,7 @@ export const Timetable = () => {
               </div>
             </div>
             
-            <div className="divider"></div>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
               <button type="submit" className="btn btn-primary">{editingScheduleId ? 'Update' : 'Create'}</button>
               <button type="button" className="btn btn-ghost" onClick={() => { setShowScheduleForm(false); clearForm(); }}>Cancel</button>
             </div>
@@ -130,7 +127,7 @@ export const Timetable = () => {
             <h3 className="timetable-day-header">{day.substring(0, 3)}</h3>
             <div>
               {getSchedulesForDay(day).length === 0 ? (
-                <p className="timetable-empty">—</p>
+                <p className="timetable-empty">No classes</p>
               ) : (
                 getSchedulesForDay(day).map(schedule => (
                   <div key={schedule.id} className="timetable-item" draggable onDragStart={(e) => handleDragStart(e, schedule)}>
@@ -138,8 +135,8 @@ export const Timetable = () => {
                     <p className="timetable-time">{schedule.startTime}–{schedule.endTime}</p>
                     {schedule.room && <p className="timetable-room">{schedule.room}</p>}
                     <div className="timetable-actions">
-                      <button onClick={() => handleEdit(schedule)} className="icon-btn"><Edit2 size={10} color="#666" /></button>
-                      <button onClick={() => handleDelete(schedule.id)} className="icon-btn"><Trash2 size={10} color="#666" /></button>
+                      <button onClick={() => handleEdit(schedule)} className="icon-btn"><Edit2 size={10} color="rgba(255, 255, 255, 0.75)" /></button>
+                      <button onClick={() => handleDelete(schedule.id)} className="icon-btn"><Trash2 size={10} color="rgba(255, 255, 255, 0.75)" /></button>
                     </div>
                   </div>
                 ))
@@ -157,7 +154,6 @@ export const Timetable = () => {
             width: '100%', 
             padding: '32px',
             background: 'var(--bg-2)',
-            border: '1px solid rgba(255,255,255,0.1)',
             position: 'relative'
           }}>
             <button 
