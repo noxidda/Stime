@@ -1,16 +1,70 @@
-# React + Vite
+# STIME
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+STIME is a lightweight desktop application designed for students to organize weekly class timetables, track assignment deadlines, countdown to upcoming exams, and log daily attendance.
 
-Currently, two official plugins are available:
+Repository: https://github.com/noxidda/Stime.git
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Timetable: Drag-and-drop weekly class schedule manager with custom subject names, start/end times, and room locations.
+- Attendance Tracking: Log daily attendance per subject with Present and Absent status toggles. Automatically calculates attended vs total classes and overall attendance percentage.
+- Assignment Manager: Organize tasks by due date, status (Pending, In Progress, Completed), and priority level (High, Medium, Low). Includes overdue indicators and day counters.
+- Exam Countdown: Track exam dates, start times, durations, room locations, and study notes with an automatic day countdown for upcoming tests.
+- Offline and Private: All application data is saved locally in your browser/app storage without requiring account creation, backend servers, or internet access.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- Frontend: React 18, Vite
+- Desktop Framework: Tauri v2
+- Styling: Plain CSS with custom design tokens
+- Icons: Lucide React
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher recommended)
+- Rust toolchain (required for Tauri desktop build)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/noxidda/Stime.git
+   cd Stime
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running Locally
+
+To run the web version in your browser:
+```bash
+npm run dev
+```
+
+To launch the desktop application in development mode:
+```bash
+npm run tauri:dev
+```
+
+### Building for Production
+
+To build the web distribution files:
+```bash
+npm run build
+```
+
+To generate the native Windows executable and installers (MSI and setup EXE):
+```bash
+npm run tauri:build
+```
+
+The compiled binaries will be output to `src-tauri/target/release/bundle/`.
+
+## Author
+
+Created by Aditya Pandit.
