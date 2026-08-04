@@ -120,7 +120,7 @@ export const Exams = () => {
               <input type="text" className="form-input" placeholder="Exam subject" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} required />
             </div>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
+            <div className="form-grid-3">
               <div className="form-group">
                 <label className="form-label">Date</label>
                 <input type="date" className="form-input" value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })} required />

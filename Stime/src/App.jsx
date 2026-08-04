@@ -85,7 +85,7 @@ function App() {
       <div className="app-container">
         <Sidebar activePage={activePage} setActivePage={setActivePage} />
         
-        <main className="main-content" style={{ marginRight: '288px' }}>
+        <main className="main-content">
           <div className="content-wrapper">
             {renderContent()}
           </div>

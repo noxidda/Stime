@@ -11,6 +11,7 @@ export const Timetable = () => {
   const [editingScheduleId, setEditingScheduleId] = useState(null);
   const [showScheduleForm, setShowScheduleForm] = useState(false);
   const [draggedSchedule, setDraggedSchedule] = useState(null);
+  const [activeDayTab, setActiveDayTab] = useState('all');
   const [formData, setFormData] = useState({ subject: '', day: 'Monday', startTime: '08:00', endTime: '09:00', room: '' });
   const [confirmDialog, setConfirmDialog] = useState({ isOpen: false, scheduleId: null });
 
@@ -65,13 +66,34 @@ export const Timetable = () => {
     } 
   };
 
+  const visibleDays = activeDayTab === 'all' ? DAYS : DAYS.filter(d => d === activeDayTab);
+
   return (
     <div>
       <div className="page-header">
         <h1 className="page-title">Timetable</h1>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
+        {/* Mobile Day Tabs */}
+        <div className="timetable-day-tabs">
+          <button 
+            className={`day-tab-btn ${activeDayTab === 'all' ? 'active' : ''}`}
+            onClick={() => setActiveDayTab('all')}
+          >
+            All
+          </button>
+          {DAYS.map(day => (
+            <button 
+              key={day}
+              className={`day-tab-btn ${activeDayTab === day ? 'active' : ''}`}
+              onClick={() => setActiveDayTab(day)}
+            >
+              {day.substring(0, 3)}
+            </button>
+          ))}
+        </div>
+
         <button className="btn btn-primary" onClick={() => { clearForm(); setShowScheduleForm(true); }}>
           <Plus size={14} /> Add Class
         </button>
@@ -89,7 +111,7 @@ export const Timetable = () => {
               <input type="text" className="form-input" placeholder="Subject name" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} required />
             </div>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">Day</label>
                 <select className="form-select" value={formData.day} onChange={(e) => setFormData({ ...formData, day: e.target.value })}>
@@ -102,7 +124,7 @@ export const Timetable = () => {
               </div>
             </div>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div className="form-grid-2">
               <div className="form-group">
                 <label className="form-label">Start Time</label>
                 <input type="time" className="form-input" value={formData.startTime} onChange={(e) => setFormData({ ...formData, startTime: e.target.value })} required />
@@ -121,10 +143,10 @@ export const Timetable = () => {
         </div>
       )}
 
-      <div className="timetable-grid">
-        {DAYS.map(day => (
+      <div className={`timetable-grid ${activeDayTab !== 'all' ? 'single-day-view' : ''}`}>
+        {visibleDays.map(day => (
           <div key={day} className="timetable-day" onDragOver={handleDragOver} onDrop={(e) => handleDrop(e, day)}>
-            <h3 className="timetable-day-header">{day.substring(0, 3)}</h3>
+            <h3 className="timetable-day-header">{day}</h3>
             <div>
               {getSchedulesForDay(day).length === 0 ? (
                 <p className="timetable-empty">No classes</p>

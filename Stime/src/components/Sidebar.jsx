@@ -15,13 +15,19 @@ export const Sidebar = ({ activePage, setActivePage }) => {
 
   return (
     <>
-      <button
-        onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="mobile-menu-btn"
-      >
-        {sidebarOpen ? '✕' : '☰'}
-      </button>
+      {/* Mobile Top Header */}
+      <header className="mobile-header">
+        <h1 className="mobile-header-title">STIME</h1>
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="mobile-menu-btn"
+          aria-label="Toggle Navigation Menu"
+        >
+          {sidebarOpen ? '✕' : '☰'}
+        </button>
+      </header>
 
+      {/* Desktop / Drawer Sidebar */}
       <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <h1 className="sidebar-title">STIME</h1>
@@ -47,6 +53,27 @@ export const Sidebar = ({ activePage, setActivePage }) => {
           })}
         </nav>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="bottom-nav">
+        {pages.map(page => {
+          const Icon = page.icon;
+          const isActive = activePage === page.id;
+          return (
+            <button
+              key={page.id}
+              onClick={() => {
+                setActivePage(page.id);
+                setSidebarOpen(false);
+              }}
+              className={`bottom-nav-item ${isActive ? 'active' : ''}`}
+            >
+              <Icon size={20} />
+              <span>{page.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {sidebarOpen && (
         <div className="overlay" onClick={() => setSidebarOpen(false)} />
