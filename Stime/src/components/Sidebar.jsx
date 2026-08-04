@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Home, Calendar, BookOpen, GraduationCap, Users, Settings as SettingsIcon } from 'lucide-react';
+import appLogo from '../assets/icon.png';
 
 export const Sidebar = ({ activePage, setActivePage }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -17,7 +18,10 @@ export const Sidebar = ({ activePage, setActivePage }) => {
     <>
       {/* Mobile Top Header */}
       <header className="mobile-header">
-        <h1 className="mobile-header-title">STIME</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img src={appLogo} alt="STIME Logo" style={{ width: '28px', height: '28px', borderRadius: '6px', objectFit: 'contain' }} />
+          <h1 className="mobile-header-title">STIME</h1>
+        </div>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="mobile-menu-btn"
@@ -29,7 +33,8 @@ export const Sidebar = ({ activePage, setActivePage }) => {
 
       {/* Desktop / Drawer Sidebar */}
       <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-header">
+        <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img src={appLogo} alt="STIME Logo" style={{ width: '32px', height: '32px', borderRadius: '8px', objectFit: 'contain' }} />
           <h1 className="sidebar-title">STIME</h1>
         </div>
 
