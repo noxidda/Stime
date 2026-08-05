@@ -46,12 +46,21 @@ export const Sidebar = ({ activePage, setActivePage }) => {
 
       {/* Desktop & Mobile Drawer Sidebar */}
       <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <img src={appLogo} alt="STIME Logo" style={{ width: '32px', height: '32px', borderRadius: '10px', objectFit: 'contain' }} />
-          <div>
-            <h1 className="sidebar-title">STIME</h1>
-            <p style={{ fontSize: '11px', color: 'var(--t-3)', fontWeight: 600 }}>Student Workspace</p>
+        <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <img src={appLogo} alt="STIME Logo" style={{ width: '32px', height: '32px', borderRadius: '10px', objectFit: 'contain' }} />
+            <div>
+              <h1 className="sidebar-title">STIME</h1>
+              <p style={{ fontSize: '11px', color: 'var(--t-3)', fontWeight: 600 }}>Student Workspace</p>
+            </div>
           </div>
+          <button
+            onClick={() => setSidebarOpen(false)}
+            className="sidebar-close-btn"
+            aria-label="Close sidebar"
+          >
+            <X size={20} />
+          </button>
         </div>
 
         <nav className="sidebar-nav">
