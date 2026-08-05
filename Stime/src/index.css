@@ -536,15 +536,35 @@ button, input, select, textarea {
 }
 
 @media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mobile-header {
+    display: flex;
+    width: 100%;
+  }
+
   .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 280px;
+    z-index: 60;
     transform: translateX(100%);
     transition: transform 0.25s ease-in-out;
   }
+
   .sidebar.open {
     transform: translateX(0);
   }
+
   .main-content {
-    margin-right: 0;
+    margin-right: 0 !important;
+    width: 100%;
+    flex: 1;
   }
 }
 
